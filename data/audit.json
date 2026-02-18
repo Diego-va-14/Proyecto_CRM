@@ -1,0 +1,26 @@
+[
+    {
+        "event": "EVENT_LOGIN_FAIL",
+        "email": "jazminsoledad444@gmail.com",
+        "ip": "::1",
+        "date": "2026-02-18 12:03:10",
+        "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/144.0.0.0 Safari\/537.36",
+        "details": "Usuario no encontrado"
+    },
+    {
+        "event": "EVENT_REGISTER",
+        "email": "las444@gmail.com",
+        "ip": "::1",
+        "date": "2026-02-18 12:04:28",
+        "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/144.0.0.0 Safari\/537.36",
+        "details": "Usuario: alex"
+    },
+    {
+        "event": "EVENT_OTP_SENT",
+        "email": "las444@gmail.com",
+        "ip": "::1",
+        "date": "2026-02-18 12:04:28",
+        "user_agent": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/144.0.0.0 Safari\/537.36",
+        "details": "C\u00f3digo generado"
+    }
+]
