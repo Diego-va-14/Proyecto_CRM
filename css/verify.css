@@ -1,0 +1,154 @@
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    /* Fondo oscuro */
+    color: #e2e8f0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CONTENEDOR ===== */
+.verification-container {
+    background-color: #1e293b;
+    /* Fondo tarjeta */
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 380px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+/* Icono y Título */
+.header i {
+    font-size: 3rem;
+    color: #10b981;
+    /* Verde esmeralda */
+    margin-bottom: 1rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+p.subtitle {
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* ===== INPUTS OTP ===== */
+.otp-container {
+    display: flex;
+    flex-direction: row;
+    /* Force row direction */
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.otp-digit {
+    width: 45px !important;
+    /* Force width */
+    height: 55px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    /* Ensure padding doesn't affect width */
+    display: block;
+    /* Flex item behavior */
+}
+
+.otp-digit:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===== BOTÓN ===== */
+.verify-btn {
+    background-color: #10b981;
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.verify-btn:hover {
+    background-color: #059669;
+}
+
+/* ===== MENSAJES Y LINKS ===== */
+.info-message {
+    /* Éxito/Info */
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.error-message {
+    /* Error */
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.resend {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.resend a {
+    color: #10b981;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resend a:hover {
+    text-decoration: underline;
+}
+
+.expiry {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: #64748b;
+}

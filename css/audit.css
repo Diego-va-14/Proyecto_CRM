@@ -1,0 +1,164 @@
+:root {
+    --bg-dark: #0b0e14;
+    --card-bg: #161b26;
+    --text-main: #ffffff;
+    --text-muted: #8b949e;
+    --accent-green: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* NAVBAR - Corrige el problema del menú azul y subrayado */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-dark);
+    padding: 15px 5%;
+    border-bottom: 1px solid #1c212c;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    /* Quita el subrayado */
+    font-size: 14px;
+    padding: 8px 15px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #fff;
+}
+
+.nav-logo {
+    font-weight: bold;
+    font-size: 18px;
+    color: #00d084;
+}
+
+.nav-link.active {
+    background-color: var(--accent-green);
+    color: #000 !important;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.nav-link.logout {
+    color: #f85149;
+}
+
+/* CONTENEDOR Y STATS */
+.audit-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.audit-title {
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #21262d;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* TABLA */
+.table-wrapper {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid #21262d;
+    overflow-x: auto;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.audit-table th {
+    text-align: left;
+    padding: 15px 20px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #30363d;
+}
+
+.audit-table td {
+    padding: 20px;
+    border-bottom: 1px solid #21262d;
+    font-size: 14px;
+}
+
+/* BADGES - Colores según el tipo de evento */
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.badge-login,
+.badge-otp_verified {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-register {
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-otp_sent {
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.ip-box {
+    background: #0d1117;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.details-cell {
+    color: var(--text-muted);
+    font-size: 13px;
+}
