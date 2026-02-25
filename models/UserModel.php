@@ -1,26 +1,31 @@
 <?php
-// models/UserModel.php
 class UserModel {
-    private $file = 'data/users.json';
+
+    private $pdo;
+
+    public function __construct() {
+        global $pdo;
+        $this->pdo = $pdo;
+    }
 
     public function findByEmail($email) {
-        $users = json_decode(file_get_contents($this->file), true) ?: []; // [cite: 54]
-        foreach ($users as $user) {
-            if ($user['email'] === $email) return $user; // [cite: 55]
-        }
-        return null;
+        $stmt = $this->pdo->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->execute([$email]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function create($email, $name) {
-        $users = json_decode(file_get_contents($this->file), true) ?: [];
-        $newUser = [
-            'id' => uniqid(),
-            'email' => $email, // [cite: 56]
-            'name' => $name,   // [cite: 56]
-            'created_at' => date('Y-m-d H:i:s')
-        ];
-        $users[] = $newUser;
-        return file_put_contents($this->file, json_encode($users)); // [cite: 70]
+    public function create($name, $email) {
+        $stmt = $this->pdo->prepare("
+            INSERT INTO users (name, email)
+            VALUES (?, ?)
+        ");
+        return $stmt->execute([$name, $email]);
+    }
+
+    public function verifyUser($email) {
+        $stmt = $this->pdo->prepare("
+            UPDATE users SET is_verified = 1 WHERE email = ?
+        ");
+        return $stmt->execute([$email]);
     }
 }
-?>

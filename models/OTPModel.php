@@ -1,40 +1,64 @@
 <?php
-// models/OTPModel.php
-class OTPModel
-{
-    private $file = 'data/otp.json';
+class OTPModel {
 
-    public function generate($email)
-    {
-        $code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT); // Código de 6 dígitos [cite: 61]
-        $expiration = date('Y-m-d H:i:s', strtotime('+5 minutes')); // [cite: 62]
+    private $pdo;
 
-        $otps = json_decode(file_get_contents($this->file), true) ?: [];
-        $otps[$email] = ['code' => $code, 'expires' => $expiration];
-
-        file_put_contents($this->file, json_encode($otps));
-        return $code;
+    public function __construct() {
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
-    public function verify($email, $code)
-    {
-        $otps = json_decode(file_get_contents($this->file), true) ?: [];
+    public function generate($user_id) {
 
-        if (!isset($otps[$email])) {
-            return false;
-        }
+        $code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
 
-        $record = $otps[$email];
+        $code_hash = password_hash($code, PASSWORD_DEFAULT);
 
-        // Verificar código y expiración
-        if ($record['code'] === $code && strtotime($record['expires']) > time()) {
-            // Opcional: Eliminar OTP después de uso exitoso
-            // unset($otps[$email]);
-            // file_put_contents($this->file, json_encode($otps));
+        $expires_at = date('Y-m-d H:i:s', strtotime('+5 minutes'));
+
+        $stmt = $this->pdo->prepare("
+            INSERT INTO otps (user_id, code_hash, expires_at)
+            VALUES (?, ?, ?)
+        ");
+
+        $stmt->execute([$user_id, $code_hash, $expires_at]);
+
+        return $code; // 🔥 Mostrarlo en pantalla (simulación email)
+    }
+
+    public function verify($user_id, $code) {
+
+        $stmt = $this->pdo->prepare("
+            SELECT * FROM otps
+            WHERE user_id = ?
+            AND used = 0
+            AND expires_at > NOW()
+            ORDER BY id DESC
+            LIMIT 1
+        ");
+
+        $stmt->execute([$user_id]);
+        $otp = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$otp) return false;
+
+        if (password_verify($code, $otp['code_hash'])) {
+
+            // Marcar como usado
+            $update = $this->pdo->prepare("
+                UPDATE otps SET used = 1 WHERE id = ?
+            ");
+            $update->execute([$otp['id']]);
+
             return true;
         }
+
+        // Aumentar intentos
+        $update = $this->pdo->prepare("
+            UPDATE otps SET attempts = attempts + 1 WHERE id = ?
+        ");
+        $update->execute([$otp['id']]);
 
         return false;
     }
 }
-?>
